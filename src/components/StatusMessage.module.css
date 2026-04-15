@@ -1,0 +1,14 @@
+.loading {
+  font-size: var(--font-size-base);
+  color: var(--color-loading);
+}
+
+.error {
+  font-size: var(--font-size-base);
+  color: var(--color-error);
+}
+
+.empty {
+  font-size: var(--font-size-base);
+  color: var(--color-text-disabled);
+}

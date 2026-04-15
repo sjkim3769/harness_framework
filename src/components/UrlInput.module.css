@@ -1,0 +1,67 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputRow {
+  display: flex;
+  gap: 12px;
+}
+
+.input {
+  flex: 1;
+  border-radius: var(--radius-base);
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  padding: 12px 16px;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input::placeholder {
+  color: var(--color-text-disabled);
+}
+
+.input:focus {
+  border-color: var(--color-neutral);
+}
+
+.inputError {
+  border-color: var(--color-error);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button {
+  border-radius: var(--radius-base);
+  background: var(--color-btn-primary-bg);
+  color: var(--color-btn-primary-text);
+  padding: 10px 20px;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-btn-primary-hover-bg);
+}
+
+.button:disabled {
+  background: var(--color-btn-disabled-bg);
+  color: var(--color-btn-disabled-text);
+  cursor: not-allowed;
+}
+
+.errorMessage {
+  font-size: var(--font-size-small);
+  color: var(--color-error);
+  margin-top: 2px;
+}

@@ -1,2 +1,56 @@
 :root {
+  /* 배경 */
+  --color-bg-page: #0a0a0a;
+  --color-bg-card: #141414;
+  --color-bg-input: #1a1a1a;
+  --color-border: #262626;
+
+  /* 텍스트 */
+  --color-text-primary: #ffffff;
+  --color-text-body: #d4d4d4;
+  --color-text-secondary: #a3a3a3;
+  --color-text-disabled: #737373;
+
+  /* 시맨틱 */
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+  --color-neutral: #525252;
+  --color-loading: #a3a3a3;
+
+  /* 버튼 */
+  --color-btn-primary-bg: #ffffff;
+  --color-btn-primary-text: #000000;
+  --color-btn-primary-hover-bg: #e5e5e5;
+  --color-btn-disabled-bg: #262626;
+  --color-btn-disabled-text: #525252;
+
+  /* 타이포그래피 */
+  --font-size-base: 14px;
+  --font-size-small: 12px;
+  --font-size-code: 13px;
+  --line-height-body: 1.7;
+
+  /* 간격 */
+  --radius-base: 8px;
+  --spacing-card: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
