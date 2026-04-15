@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npm run lint 2>&1 && npm run build 2>&1 && npm run test 2>&1"
+            "command": "NPM='/c/Program Files/nodejs/npm.cmd'; if [ -f package.json ]; then \"$NPM\" run lint 2>&1 && \"$NPM\" run build 2>&1 && \"$NPM\" run test 2>&1; else echo '[harness] package.json 없음 — 품질 검사 건너뜀'; fi"
           }
         ]
       }
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -qE 'rm\\s+-rf|git\\s+push\\s+--force|git\\s+reset\\s+--hard|DROP\\s+TABLE'; then echo 'BLOCKED: 위험한 명령어가 감지되었습니다.' >&2; exit 1; fi"
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -qiE 'rm\\s+-rf|git\\s+push\\s+(-f\\b|--force\\b|--force-with-lease\\b)|git\\s+reset\\s+(--hard|-h\\b)|DROP\\s+TABLE'; then echo 'BLOCKED: 위험한 명령어가 감지되었습니다.' >&2; exit 1; fi"
           }
         ]
       }

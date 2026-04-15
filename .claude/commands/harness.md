@@ -107,8 +107,8 @@
 ## Acceptance Criteria
 
 ```bash
-npm run build   # 컴파일 에러 없음
-npm test        # 테스트 통과
+"/c/Program Files/nodejs/npm.cmd" run build   # 컴파일 에러 없음
+"/c/Program Files/nodejs/npm.cmd" test        # 테스트 통과
 ```
 
 ## 검증 절차
@@ -132,8 +132,13 @@ npm test        # 테스트 통과
 ### E. 실행
 
 ```bash
-python3 scripts/execute.py {task-name}        # 순차 실행
-python3 scripts/execute.py {task-name} --push  # 실행 후 push
+# Windows (이 환경)
+"/c/Users/capri/AppData/Local/Programs/Python/Python38-32/python.exe" scripts/execute.py {task-name}
+"/c/Users/capri/AppData/Local/Programs/Python/Python38-32/python.exe" scripts/execute.py {task-name} --push
+
+# macOS / Linux
+python3 scripts/execute.py {task-name}
+python3 scripts/execute.py {task-name} --push
 ```
 
 execute.py가 자동으로 처리하는 것:

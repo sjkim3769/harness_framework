@@ -54,6 +54,7 @@ class StepExecutor:
     """Phase 디렉토리 안의 step들을 순차 실행하는 하네스."""
 
     MAX_RETRIES = 3
+    GUARDRAIL_MAX_CHARS = 6000  # 매 step 프롬프트에 주입되는 guardrail 최대 길이
     FEAT_MSG = "feat({phase}): step {num} — {name}"
     CHORE_MSG = "chore({phase}): step {num} output"
     TZ = timezone(timedelta(hours=9))
@@ -108,7 +109,7 @@ class StepExecutor:
 
     def _run_git(self, *args) -> subprocess.CompletedProcess:
         cmd = ["git"] + list(args)
-        return subprocess.run(cmd, cwd=self._root, capture_output=True, text=True)
+        return subprocess.run(cmd, cwd=self._root, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
     def _checkout_branch(self):
         branch = f"feat-{self._phase_name}"
@@ -178,12 +179,15 @@ class StepExecutor:
         sections = []
         claude_md = ROOT / "CLAUDE.md"
         if claude_md.exists():
-            sections.append(f"## 프로젝트 규칙 (CLAUDE.md)\n\n{claude_md.read_text()}")
+            sections.append(f"## 프로젝트 규칙 (CLAUDE.md)\n\n{claude_md.read_text(encoding='utf-8')}")
         docs_dir = ROOT / "docs"
         if docs_dir.is_dir():
             for doc in sorted(docs_dir.glob("*.md")):
-                sections.append(f"## {doc.stem}\n\n{doc.read_text()}")
-        return "\n\n---\n\n".join(sections) if sections else ""
+                sections.append(f"## {doc.stem}\n\n{doc.read_text(encoding='utf-8')}")
+        result = "\n\n---\n\n".join(sections) if sections else ""
+        if len(result) > self.GUARDRAIL_MAX_CHARS:
+            result = result[:self.GUARDRAIL_MAX_CHARS] + "\n\n... [guardrails truncated — 전체 내용은 docs/ 폴더를 직접 읽을 것]"
+        return result
 
     @staticmethod
     def _build_step_context(index: dict) -> str:
@@ -234,10 +238,10 @@ class StepExecutor:
             print(f"  ERROR: {step_file} not found")
             sys.exit(1)
 
-        prompt = preamble + step_file.read_text()
+        prompt = preamble + step_file.read_text(encoding="utf-8")
         result = subprocess.run(
             ["claude", "-p", "--dangerously-skip-permissions", "--output-format", "json", prompt],
-            cwd=self._root, capture_output=True, text=True, timeout=1800,
+            cwd=self._root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800,
         )
 
         if result.returncode != 0:
@@ -251,8 +255,7 @@ class StepExecutor:
             "stdout": result.stdout, "stderr": result.stderr,
         }
         out_path = self._phase_dir / f"step{step_num}-output.json"
-        with open(out_path, "w") as f:
-            json.dump(output, f, indent=2, ensure_ascii=False)
+        self._write_json(out_path, output)
 
         return output
 
@@ -267,20 +270,20 @@ class StepExecutor:
         print(f"{'='*60}")
 
     def _check_blockers(self):
+        """error/blocked 상태인 step이 있으면 실행 전에 중단한다.
+        수동 편집으로 나중 step이 completed여도 이전 step의 error를 탐지하기 위해 전체 순회한다."""
         index = self._read_json(self._index_file)
-        for s in reversed(index["steps"]):
+        for s in index["steps"]:
             if s["status"] == "error":
                 print(f"\n  ✗ Step {s['step']} ({s['name']}) failed.")
                 print(f"  Error: {s.get('error_message', 'unknown')}")
-                print(f"  Fix and reset status to 'pending' to retry.")
+                print(f"  Fix: phases/{self._phase_dir_name}/index.json 에서 status를 'pending'으로, error_message를 삭제 후 재실행.")
                 sys.exit(1)
             if s["status"] == "blocked":
                 print(f"\n  ⏸ Step {s['step']} ({s['name']}) blocked.")
                 print(f"  Reason: {s.get('blocked_reason', 'unknown')}")
-                print(f"  Resolve and reset status to 'pending' to retry.")
+                print(f"  Fix: blocked_reason 사유 해결 후 status를 'pending'으로, blocked_reason을 삭제 후 재실행.")
                 sys.exit(2)
-            if s["status"] != "pending":
-                break
 
     def _ensure_created_at(self):
         index = self._read_json(self._index_file)

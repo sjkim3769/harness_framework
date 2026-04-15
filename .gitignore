@@ -4,6 +4,9 @@ out/
 next-env.d.ts
 tsconfig.tsbuildinfo
 
-# phase execution outputs
-phases/**/phase*-output.json
+# secrets — 절대 커밋 금지
+.env.local
+.env.*.local
+
+# phase execution outputs (step*-output.json 만 gitignore, step*.md와 index.json은 커밋 대상)
 phases/**/step*-output.json
