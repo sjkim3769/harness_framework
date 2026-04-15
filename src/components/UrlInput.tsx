@@ -10,6 +10,7 @@ interface UrlInputProps {
   onSubmit: () => void
   disabled: boolean
   urlError: string | null
+  inputRef?: React.RefObject<HTMLInputElement | null>
 }
 
 export default function UrlInput({
@@ -18,6 +19,7 @@ export default function UrlInput({
   onSubmit,
   disabled,
   urlError,
+  inputRef,
 }: UrlInputProps) {
   const [localError, setLocalError] = useState<string | null>(null)
 
@@ -46,6 +48,7 @@ export default function UrlInput({
     <div className={styles.wrapper}>
       <div className={styles.inputRow}>
         <input
+          ref={inputRef}
           type="text"
           className={`${styles.input} ${displayError ? styles.inputError : ""}`}
           value={url}

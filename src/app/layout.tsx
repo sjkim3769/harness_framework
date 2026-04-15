@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "YouTube Comment Analyzer",
+  title: "YouTube 댓글 분석기",
   description: "YouTube 댓글 감성 분석 도구",
 };
 
