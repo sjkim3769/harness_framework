@@ -1,0 +1,10 @@
+{
+  "phases": [
+    {
+      "dir": "youtube-comment-analyzer",
+      "name": "youtube-comment-analyzer",
+      "description": "YouTube 댓글 분석 앱 구현 (Next.js 15 + TypeScript)",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "project": "YouTube Comment Analyzer",
+  "phase": "_example",
+  "steps": [
+    { "step": 0, "name": "hello-world", "status": "pending" }
+  ]
+}
