@@ -13,7 +13,10 @@
     {
       "step": 1,
       "name": "types-and-utils",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-04-15T18:10:07+0900",
+      "completed_at": "2026-04-15T18:30:00+0900",
+      "summary": "types/index.ts, lib/parseVideoId.ts, lib/decodeHtmlEntities.ts 생성 완료"
     },
     {
       "step": 2,
